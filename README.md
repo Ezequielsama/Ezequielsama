@@ -29,6 +29,15 @@
 
 ##
 
+## 📊 Informações sobre minha conta GitHub
+
+[![Detalhes do perfil](https://raw.githubusercontent.com/Ezequielsama/Ezequielsama/cards/tokyonight/0-profile-details.svg)](https://github.com/Ezequielsama)
+
+[![Repositórios por linguagem](https://raw.githubusercontent.com/Ezequielsama/Ezequielsama/cards/tokyonight/1-repos-per-language.svg)](https://github.com/Ezequielsama)
+[![Commits por linguagem](https://raw.githubusercontent.com/Ezequielsama/Ezequielsama/cards/tokyonight/2-most-commit-language.svg)](https://github.com/Ezequielsama)
+
+[![Estatísticas](https://raw.githubusercontent.com/Ezequielsama/Ezequielsama/cards/tokyonight/3-stats.svg)](https://github.com/Ezequielsama)
+
 ## 📂 Repositórios
 
 - [**Full-Stack-Python-v2**](https://github.com/Ezequielsama/Full-Stack-Python-v2) — Full Stack Python v2
