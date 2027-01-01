@@ -1,0 +1,45 @@
+name: profile summary cards
+
+# Gera os cartões de estatísticas do perfil e os publica no ramo "cards", à parte do main
+# (o mesmo jeito da cobrinha, que vai para o ramo "output"). Assim o histórico do main não
+# ganha um commit por dia.
+#
+# Usa só o GITHUB_TOKEN embutido: nenhum segredo seu. Por isso os cartões refletem o que é
+# PÚBLICO. Repositórios privados não aparecem, nem o nome deles.
+
+on:
+  schedule:
+    - cron: "30 6 * * *"        # uma vez por dia
+  workflow_dispatch:            # e à mão, quando quiser
+  push:
+    paths:
+      - ".github/workflows/profile-summary-cards.yml"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Fixada pelo hash do commit da v0.14.0, e não por tag ou ramo: quem controla a Action
+      # não consegue trocar o código que roda aqui sem que este arquivo mude.
+      - name: generate the cards
+        uses: vn7n24fzkq/github-profile-summary-cards@b3a5e6338c3e18d17c57d7e5e14748681ae433b0 # v0.14.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          THEME: tokyonight
+          AUTO_PUSH: false      # quem publica é o passo abaixo, no ramo "cards"
+
+      - name: publish to the cards branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: cards
+          build_dir: profile-summary-card-output
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
